@@ -1,29 +1,22 @@
 import express from "express";
 import "dotenv/config";
+import cors from "cors";
 
-import cors from 'cors';
+import chatRoutes from "./routes/chatRoutes.js";
 
-/// routes
+const app = express();
 
-import chatRoutes from './routes/chatRoutes.js'
+// Middleware
+app.use(express.json());
+app.use(cors());
 
-const app= express();
-
-/// middleware
-
-app.use(express.json())
-app.use(cors())
-
-// const port =3000;
-
-const port =process.env.PORT || 3000;
-
-app.get('/',(req,res)=>{
-   res.send("Hello Running")
-})
-
-app.use('/api/chat',chatRoutes)
-
-app.listen(port, () => {
-    console.log(`Running on port ${port}`);
+// Home route
+app.get("/", (req, res) => {
+  res.send("Hello Running");
 });
+
+// Chat routes
+app.use("/api/chat", chatRoutes);
+
+// Export app for Vercel
+export default app;
