@@ -38,7 +38,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/api/chat/ask",
+        "https://gemini-ai-chatbot-5sm4.vercel.app/api/chat/ask",
         {
           method: "POST",
           headers: {
